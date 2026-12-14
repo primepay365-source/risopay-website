@@ -28,7 +28,7 @@ Then open http://localhost:8000.
 
 Any static host works; there is nothing to build.
 
-- **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root. On a private repository this needs a paid GitHub plan.
+- **GitHub Pages (live):** https://primepay365-source.github.io/risopay-website/ is served from `main`, root folder. A push to `main` updates it within a minute or two.
 - **Netlify / Vercel / Cloudflare Pages:** import the repository, with no build command and `/` as the publish directory.
 
 Brand colours: navy `#0e1f49`, silver `#c3c5c8`, gold `#c99a2e` / `#e6bf5a`.
