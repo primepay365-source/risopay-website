@@ -1,0 +1,116 @@
+:root {
+  --navy: #0e1f49;
+  --deep: #06112e;
+  --silver: #c3c5c8;
+  --gold: #c99a2e;
+  --gold-light: #e6bf5a;
+  --white: #eef0f2;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--silver);
+  background: radial-gradient(150vw 90vh at 50% 30%, var(--navy) 0%, var(--navy) 50%, var(--deep) 100%);
+  background-color: var(--navy);
+  overflow-x: hidden;
+  position: relative;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Background layers */
+.bg-grid {
+  position: fixed; inset: 0; opacity: .6;
+  background-image: linear-gradient(rgba(195,197,200,.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(195,197,200,.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 42%, #000 62%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, transparent 42%, #000 62%, transparent 100%);
+}
+.bg-glow {
+  position: fixed; left: 50%; bottom: -40vh; width: 120vw; height: 75vh; transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(201,154,46,.35) 0%, rgba(201,154,46,.10) 40%, transparent 70%);
+  animation: breathe 6s ease-in-out infinite;
+}
+.stars { position: fixed; inset: 0; }
+.stars i { position: absolute; border-radius: 50%; background: #dfe3ea; animation: twinkle 4s ease-in-out infinite alternate; }
+.stars i:nth-child(3n) { animation-delay: -1.3s; }
+.stars i:nth-child(3n+1) { animation-delay: -2.6s; }
+.bg-chart { position: fixed; left: 0; bottom: 0; width: 100%; height: 28vh; opacity: .45; }
+.bg-chart .line { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 3.5s ease-out .4s forwards; }
+.bg-chart .area { opacity: 0; animation: fade 1.5s ease-out 2.5s forwards; }
+
+/* Content */
+.hero {
+  position: relative; z-index: 2;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6vh 20px 12vh;
+}
+.logo {
+  width: min(1000px, 92vw); aspect-ratio: 1000 / 270; height: auto; display: block;
+  background: var(--navy); object-fit: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 99%, transparent 100%),
+                      linear-gradient(180deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0, #000 1%, #000 99%, transparent 100%),
+                      linear-gradient(180deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+          mask-composite: intersect;
+  margin-bottom: clamp(14px, 2.4vw, 26px);
+}
+.tag {
+  font-size: clamp(13px, 1.6vw, 30px); font-weight: 600; text-transform: uppercase;
+  letter-spacing: clamp(4px, .65vw, 12px); color: var(--gold-light);
+  margin-bottom: clamp(28px, 4vw, 64px);
+  display: flex; align-items: center; justify-content: center;
+}
+.tag .rule { display: inline-block; width: clamp(24px, 4vw, 70px); height: 2px; margin: 0 clamp(10px, 1.3vw, 24px);
+  background: linear-gradient(90deg, transparent, var(--gold)); }
+.tag .rule.r { background: linear-gradient(90deg, var(--gold), transparent); }
+.h1 { font-size: clamp(30px, 3.5vw, 66px); font-weight: 700; line-height: 1.15; color: var(--white); }
+.h1 em { font-style: normal; color: var(--gold-light); }
+.h2 { font-size: clamp(19px, 2.1vw, 40px); font-weight: 400; margin-top: clamp(8px, 1vw, 18px); }
+.h2 s { text-decoration: line-through; text-decoration-color: var(--gold); text-decoration-thickness: 3px; color: rgba(195,197,200,.55); }
+.h3 { font-size: clamp(13px, 1.4vw, 26px); letter-spacing: clamp(3px, .4vw, 7px); text-transform: uppercase;
+  color: rgba(195,197,200,.7); margin-top: clamp(20px, 2.2vw, 40px); }
+.pill {
+  margin-top: clamp(32px, 3.3vw, 60px);
+  display: inline-flex; align-items: center; gap: clamp(10px, 1vw, 18px);
+  padding: clamp(14px, 1.2vw, 22px) clamp(28px, 2.9vw, 54px); border-radius: 999px;
+  background: rgba(201,154,46,.10); border: 2px solid var(--gold); color: var(--white);
+  font-size: clamp(15px, 1.6vw, 30px); font-weight: 600; text-transform: uppercase;
+  letter-spacing: clamp(4px, .55vw, 10px);
+  box-shadow: 0 10px 50px rgba(201,154,46,.25);
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold-light); flex: none;
+  box-shadow: 0 0 0 6px rgba(230,191,90,.22), 0 0 22px var(--gold-light); animation: pulse 1.6s ease-in-out infinite; }
+.dots { color: var(--gold-light); display: inline-block; width: 4.2em; text-align: left; letter-spacing: 4px; }
+.dots::after { content: "......"; display: inline-block; overflow: hidden; vertical-align: bottom;
+  animation: dots 2.4s steps(7, end) infinite; width: 0; }
+footer { position: relative; z-index: 2; text-align: center; padding: 0 0 22px; margin-top: -48px;
+  font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(195,197,200,.45); }
+
+/* Entrance: text rises in after the logo starts */
+.tag, .h1, .h2, .h3, .pill { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.tag  { animation-delay: 1.2s; }
+.h1   { animation-delay: 1.5s; }
+.h2   { animation-delay: 1.8s; }
+.h3   { animation-delay: 2.1s; }
+.pill { animation-delay: 2.4s; }
+
+@keyframes rise    { to { opacity: 1; transform: none; } }
+@keyframes draw    { to { stroke-dashoffset: 0; } }
+@keyframes fade    { to { opacity: 1; } }
+@keyframes pulse   { 50% { box-shadow: 0 0 0 10px rgba(230,191,90,.08), 0 0 30px var(--gold-light); } }
+@keyframes twinkle { to { opacity: .05; } }
+@keyframes breathe { 50% { opacity: .75; } }
+@keyframes dots    { to { width: 4.2em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .tag, .h1, .h2, .h3, .pill { opacity: 1; transform: none; }
+  .bg-chart .line { stroke-dashoffset: 0; } .bg-chart .area { opacity: 1; }
+  .dots::after { width: 4.2em; }
+}

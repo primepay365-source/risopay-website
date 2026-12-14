@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RisoPay: Let's rise together</title>
+<meta name="description" content="Something BIG is loading. Ordinary is about to be history. RisoPay is coming soon.">
+<meta name="theme-color" content="#0e1f49">
+<meta property="og:title" content="RisoPay: Let's rise together">
+<meta property="og:description" content="Something BIG is loading. Ordinary is about to be history. Stay curious.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <svg class="bg-chart" viewBox="0 0 1920 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a2e" stop-opacity=".25"/><stop offset="1" stop-color="#c99a2e" stop-opacity="0"/></linearGradient></defs>
+    <path class="area" d="M0 290 L260 260 L420 275 L640 215 L820 238 L1040 172 L1220 194 L1440 122 L1620 144 L1920 40 L1920 300 L0 300Z" fill="url(#fill)"/>
+    <path class="line" d="M0 290 L260 260 L420 275 L640 215 L820 238 L1040 172 L1220 194 L1440 122 L1620 144 L1920 40" fill="none" stroke="#c99a2e" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+
+  <main class="hero">
+    <h1 class="sr-only">RisoPay</h1>
+    <video class="logo" src="assets/logo-anim.mp4" poster="assets/logo.png"
+           autoplay muted loop playsinline preload="auto" aria-label="RisoPay logo"></video>
+    <p class="tag"><span class="rule"></span>Let's rise together<span class="rule r"></span></p>
+    <p class="h1">Something <em>BIG</em> is loading.</p>
+    <p class="h2"><s>Ordinary</s> is about to be history.</p>
+    <p class="h3">Stay curious.</p>
+    <p class="pill"><span class="dot"></span>Coming soon<span class="dots"></span></p>
+  </main>
+
+  <footer>&copy; <span id="year">2026</span> RisoPay</footer>
+
+<script>
+  // Static star field (deterministic, so it looks the same on every load)
+  (function () {
+    var s = document.getElementById('stars'), seed = 11;
+    function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 110; i++) {
+      var d = document.createElement('i'), z = r() * 2 + 0.6;
+      d.style.cssText = 'left:' + (r() * 100) + '%;top:' + (r() * 60) + '%;width:' + z + 'px;height:' + z + 'px;opacity:' + (r() * 0.5 + 0.1).toFixed(2);
+      s.appendChild(d);
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
